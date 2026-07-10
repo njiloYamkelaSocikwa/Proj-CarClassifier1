@@ -16,7 +16,6 @@ class ModelBuilder:
             for param in model.parameters():
                 param.requires_grad = False
 
-        # Replace final layer to match number of classes
         model.fc = nn.Linear(model.fc.in_features, self.num_classes)
 
         model = model.to(self.device)

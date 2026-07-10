@@ -19,6 +19,7 @@ from transform_subset import TransformSubset
 class DataLoaderBuilder:
     def __init__(self):
         self.train_transform = transforms.Compose([
+            transforms.Resize((224, 224)),
             transforms.RandomHorizontalFlip(),
             transforms.RandomRotation(10),
             transforms.ToTensor(),
@@ -29,6 +30,7 @@ class DataLoaderBuilder:
         ])
 
         self.eval_transform = transforms.Compose([
+            transforms.Resize((224, 224)),
             transforms.ToTensor(),
             transforms.Normalize(
                 mean=[0.485, 0.456, 0.406],
