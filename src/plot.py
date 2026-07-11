@@ -1,6 +1,5 @@
 import matplotlib.pyplot as plt
 
-
 def plot_history(history, save_path=None):
     epochs = range(1, len(history["train_loss"]) + 1)
 
@@ -27,29 +26,28 @@ def plot_history(history, save_path=None):
     plt.show()
 
 import torch
-def compute_confusion_matrix(model, test_loader, device, loader):
+def compute_confusion_matrix(model, test_loader, device, splitter):
     from sklearn.metrics import confusion_matrix
     import pandas as pd
     import seaborn as sn
     import numpy as np
-    print("Successful import - compute_confusion_matric")
 
-    model.eval()  # important — same reason as validate_one_epoch, disables dropout etc.
+    model.eval()
 
     y_pred = []
     y_true = []
 
-    with torch.no_grad():  # no gradients needed for inference, saves memory/speed
+    with torch.no_grad(): 
         for inputs, labels in test_loader:
             inputs = inputs.to(device)
 
             outputs = model(inputs)
-            preds = torch.max(outputs, 1)[1]  # no need for exp() — argmax alone gives the predicted class
+            preds = torch.max(outputs, 1)[1]
 
             y_pred.extend(preds.cpu().numpy())
             y_true.extend(labels.numpy())
 
-    classes = loader.class_names  # your 7 vehicle classes, already stored from split_data()
+    classes = splitter.class_names
 
     cf_matrix = confusion_matrix(y_true, y_pred)
     df_cm = pd.DataFrame(
@@ -69,8 +67,3 @@ def compute_confusion_matrix(model, test_loader, device, loader):
 
 
 
-# import json
-
-# with open("../output/history.json") as f:
-#     history = json.load(f)
-# plot_history(history)
