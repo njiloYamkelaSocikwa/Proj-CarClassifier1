@@ -2,7 +2,6 @@ import torch
 import torch.nn as nn
 import torchvision.models as models
 
-
 class ModelBuilder:
     def __init__(self, num_classes, device=None):
         self.num_classes = num_classes

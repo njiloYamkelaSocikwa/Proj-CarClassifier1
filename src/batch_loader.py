@@ -14,7 +14,7 @@ class BatchLoaderBuilder:
         )
         val_loader = DataLoader(
             val_data,
-            batch_size=self.batch_size,
+            batch_size=self.batch_size, 
             shuffle=False,
             num_workers=self.num_workers
         )

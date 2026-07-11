@@ -1,22 +1,10 @@
-
-import time
-print("Importing torch (data_loader)")
-start = time.perf_counter()
 import torch
-print(f"{time.perf_counter() - start:.2f}s")
-
 
 from torch.utils.data import random_split
-
-print("Importing torchvision (data_loader)")
-start = time.perf_counter()
 from torchvision import datasets, transforms
-print(f"{time.perf_counter() - start:.2f}s")
-
 from transform_subset import TransformSubset
 
-
-class DataLoaderBuilder:
+class DataSplitter:
     def __init__(self):
         self.train_transform = transforms.Compose([
             transforms.Resize((224, 224)),
