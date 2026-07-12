@@ -33,6 +33,18 @@ def show_images_grid(datasets_dict, n=10, class_names=None):
     plt.tight_layout()
     plt.show()
 
+def print_metrics(splitter, y_true, y_pred):
+    from sklearn.metrics import accuracy_score, classification_report
+
+    classes = splitter.class_names
+
+    acc = accuracy_score(y_true, y_pred)
+    print(f"\nOverall Test Accuracy: {acc:.4f}\n")
+
+    print(classification_report(y_true, y_pred, target_names=classes))
+
+
+
 def check_driver():
     print(f"Cuda available: {torch.cuda.is_available()}")
     print(f"Cuda version {torch.version.cuda}")

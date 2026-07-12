@@ -56,7 +56,7 @@ Available tests: `trainer`, `history_plot`, `confusion_matrix`, `single_image`
 Trains the model and saves the best checkpoint based on validation accuracy.
 
 ```bash
-python test.py trainer <data_path> <epochs> <batch_size> <lr> <save_path>
+python test.py trainer <data_path> <epochs> <batch_size> <num_workers> <lr> <save_path>
 ```
 
 | Arg | Description | Example |
@@ -64,19 +64,20 @@ python test.py trainer <data_path> <epochs> <batch_size> <lr> <save_path>
 | `data_path` | Path to the root folder of class subfolders | `../vehicle-data` |
 | `epochs` | Max number of epochs to train | `20` |
 | `batch_size` | Batch size for train/val/test loaders | `32` |
+| `num_workers` | Number of DataLoader worker processes | `12` |
 | `lr` | Learning rate for the Adam optimizer | `0.001` |
 | `save_path` | Where to save the best model checkpoint (`.pth`) | `../output/best_model_new.pth` |
 
 **Example:**
 ```bash
-python test.py trainer ../vehicle-data 20 32 0.001 ../output/best_model_new.pth
+python test.py trainer ../vehicle-data 20 32 12 0.001 ../output/best_model_new.pth
 ```
 
 ---
 
 ### `history_plot`
 
-Loads a saved `history.json` and produces a loss/accuracy plot.
+Loads a saved model-specific history file and produces a loss/accuracy plot.
 
 ```bash
 python test.py history_plot <history_json_path> <output_image_path>
@@ -84,13 +85,15 @@ python test.py history_plot <history_json_path> <output_image_path>
 
 | Arg | Description | Example |
 |---|---|---|
-| `history_json_path` | Path to the saved training history | `../output/history.json` |
+| `history_json_path` | Path to the saved training history | `../output/best_model_new_history.json` |
 | `output_image_path` | Where to save the resulting plot | `../output/training_curves.png` |
 
 **Example:**
 ```bash
-python test.py history_plot ../output/history.json ../output/training_curves.png
+python test.py history_plot ../output/best_model_new_history.json ../output/training_curves.png
 ```
+
+By default, the trainer writes the history file next to the checkpoint using the checkpoint stem, for example `../output/best_model_new_history.json` for `../output/best_model_new.pth`.
 
 ---
 
@@ -99,7 +102,7 @@ python test.py history_plot ../output/history.json ../output/training_curves.png
 Loads a trained model checkpoint, runs it on the test split, and displays/saves a confusion matrix.
 
 ```bash
-python test.py confusion_matrix <data_path> <checkpoint_path> <batch_size>
+python test.py confusion_matrix <data_path> <checkpoint_path> <batch_size> <num_workers>
 ```
 
 | Arg | Description | Example |
@@ -107,10 +110,11 @@ python test.py confusion_matrix <data_path> <checkpoint_path> <batch_size>
 | `data_path` | Path to the root folder of class subfolders (used to rebuild the same split) | `../vehicle-data` |
 | `checkpoint_path` | Path to the saved model weights | `../output/best_model_new.pth` |
 | `batch_size` | Batch size for the test loader | `32` |
+| `num_workers` | Number of DataLoader worker processes | `12` |
 
 **Example:**
 ```bash
-python test.py confusion_matrix ../vehicle-data ../output/best_model_new.pth 32
+python test.py confusion_matrix ../vehicle-data ../output/best_model_new.pth 32 12
 ```
 
 ---
@@ -139,5 +143,6 @@ python test.py single_image ../vehicle-data ../output/best_model_new.pth ./test2
 ## Notes
 
 - All `data_path` arguments re-run `DataSplitter.split_data()` to recover the exact class name → index mapping used during training (same seed, same split ratios) — this does **not** retrain anything, it just rebuilds the file listing.
+- Training saves `output/training_log.json` plus a model-specific history file such as `output/best_model_new_history.json`, so you can reuse the run metadata and curve data later.
 - Run these commands from inside `src/`, since imports and default relative paths (e.g. `../output/`, `../vehicle-data`) assume that working directory.
 - Known limitation: the model performs well on held-out test data from the same source distribution as training, but accuracy drops on out-of-distribution images (e.g. random photos from a Google search) — see `notebook.ipynb` for discussion.

@@ -1,0 +1,64 @@
+[
+  {
+    "timestamp": "2026-07-11T23:54:21.485933",
+    "duration_sec": 832.68,
+    "duration_min": 13.88,
+    "params": {
+      "epochs_requested": 50,
+      "epochs_run": 22,
+      "batch_size": 64,
+      "lr": 0.001,
+      "patience": 5,
+      "min_delta": 0.0
+    },
+    "results": {
+      "best_val_acc": 0.948,
+      "best_val_loss": 0.1682,
+      "final_train_acc": 0.9706,
+      "final_train_loss": 0.0841
+    },
+    "save_path": "../output/best_model_final.pth"
+  },
+  {
+    "timestamp": "2026-07-12T19:20:18.941201",
+    "duration_sec": 538.75,
+    "duration_min": 8.98,
+    "params": {
+      "epochs_requested": 30,
+      "epochs_run": 14,
+      "batch_size": 64,
+      "num_workers": 4,
+      "lr": 0.0001,
+      "patience": 5,
+      "min_delta": 0.0
+    },
+    "results": {
+      "best_val_acc": 0.9659,
+      "best_val_loss": 0.1043,
+      "final_train_acc": 0.9919,
+      "final_train_loss": 0.0249
+    },
+    "save_path": "../output/model_30_64_4_1e-3.pth"
+  },
+  {
+    "timestamp": "2026-07-12T19:39:40.788879",
+    "duration_sec": 1230.74,
+    "duration_min": 20.51,
+    "params": {
+      "epochs_requested": 30,
+      "epochs_run": 26,
+      "batch_size": 8,
+      "num_workers": 4,
+      "lr": 1e-05,
+      "patience": 5,
+      "min_delta": 0.0
+    },
+    "results": {
+      "best_val_acc": 0.9753,
+      "best_val_loss": 0.0901,
+      "final_train_acc": 0.9881,
+      "final_train_loss": 0.0413
+    },
+    "save_path": "../output/model_30_8_4_1e-4.pth"
+  }
+]

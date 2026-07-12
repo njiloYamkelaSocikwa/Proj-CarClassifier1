@@ -14,12 +14,13 @@ from inference import load_model, get_eval_transform, predict_image
 print("Modules Imported...")
 
 def run_trainer(args):
-    # args: <data_path> <epochs> <batch_size> <lr> <save_path>
+    # args: <data_path> <epochs> <batch_size> <num_workers> <lr> <save_path>
     data_path = args[0]
     epochs = int(args[1])
     batch_size = int(args[2])
-    lr = float(args[3])
-    save_path = args[4]
+    num_workers = int(args[3])
+    lr = float(args[4])
+    save_path = args[5]
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -32,7 +33,7 @@ def run_trainer(args):
     model = builder.build_resnet18(pretrained=True, freeze_backbone=False)
 
     print("Building batches...")
-    batcher = BatchLoaderBuilder(batch_size=batch_size, num_workers=2)
+    batcher = BatchLoaderBuilder(batch_size=batch_size, num_workers=num_workers)
     train_loader, val_loader, test_loader = batcher.build(train_data, val_data, test_data)
 
     print("Training...")
@@ -50,7 +51,8 @@ def run_trainer(args):
         patience=5,
         min_delta=0.0,
         lr=lr,
-        batch_size=batch_size
+        batch_size=batch_size,
+        num_workers=num_workers
     )
     print("Training complete. Best model saved to:", save_path)
 
@@ -68,10 +70,11 @@ def run_history_plot(args):
 
 
 def run_confusion_matrix(args):
-    # args: <data_path> <checkpoint_path> <batch_size>
+    # args: <data_path> <checkpoint_path> <batch_size> <num_workers>
     data_path = args[0]
     checkpoint_path = args[1]
     batch_size = int(args[2])
+    num_workers = int(args[3])
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -80,7 +83,7 @@ def run_confusion_matrix(args):
     train_data, val_data, test_data = splitter.split_data(data_path)
 
     print("Building batches...")
-    batcher = BatchLoaderBuilder(batch_size=batch_size, num_workers=2)
+    batcher = BatchLoaderBuilder(batch_size=batch_size, num_workers=num_workers)
     train_loader, val_loader, test_loader = batcher.build(train_data, val_data, test_data)
 
     print("Loading model...")
@@ -131,6 +134,8 @@ if __name__ == "__main__":
         print("Usage: python test.py <test_name> [args...]")
         print("Available tests:", ", ".join(TESTS.keys()))
         sys.exit(1)
+
+    
 
     test_name = sys.argv[1]
     test_args = sys.argv[2:]

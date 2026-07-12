@@ -1,4 +1,5 @@
 import matplotlib.pyplot as plt
+from utils.my_utils import print_metrics
 
 def plot_history(history, save_path=None):
     epochs = range(1, len(history["train_loss"]) + 1)
@@ -48,6 +49,8 @@ def compute_confusion_matrix(model, test_loader, device, splitter):
             y_true.extend(labels.numpy())
 
     classes = splitter.class_names
+
+    print_metrics(splitter, y_true, y_pred)
 
     cf_matrix = confusion_matrix(y_true, y_pred)
     df_cm = pd.DataFrame(
