@@ -71,10 +71,10 @@ class Trainer:
 
 
     def fit(self, epochs=10, save_path=None, patience=5, min_delta=0.0,
-            lr=None, batch_size=None, num_workers=None, log_path="../output/training_log.json",
-            history_path="../output/history.json"):
+            lr=None, batch_size=None, num_workers=None, log_path=None,
+            history_path=None):
 
-        if history_path == "../output/history.json" and save_path:
+        if history_path == "./history.json" and save_path:
             save_path_obj = Path(save_path)
             history_path = str(save_path_obj.with_name(f"{save_path_obj.stem}_history.json"))
 

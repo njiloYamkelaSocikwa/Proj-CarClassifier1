@@ -45,7 +45,7 @@ def run_trainer(args):
         lr=lr
     )
 
-    trainer.fit(
+    history = trainer.fit(
         epochs=epochs,
         save_path=save_path,
         patience=5,
@@ -55,6 +55,8 @@ def run_trainer(args):
         num_workers=num_workers
     )
     print("Training complete. Best model saved to:", save_path)
+
+    return model, history, splitter
 
 
 def run_history_plot(args):
@@ -94,6 +96,8 @@ def run_confusion_matrix(args):
 
     print("Computing confusion matrix...")
     compute_confusion_matrix(model, test_loader, device, splitter)
+
+    return model, splitter
 
 
 def run_single_image(args):
